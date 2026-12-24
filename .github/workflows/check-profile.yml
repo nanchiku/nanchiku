@@ -1,0 +1,49 @@
+name: Check profile
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check README headings and local Markdown links
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          text = Path("README.md").read_text(encoding="utf-8")
+          if not text.strip():
+              raise SystemExit("README.md is empty")
+
+          anchors = set()
+          for heading in re.findall(r"^#{1,6}\s+(.+)$", text, re.M):
+              title = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading)
+              slug = re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-")
+              anchor = slug
+              i = 0
+              while anchor in anchors:
+                  i += 1
+                  anchor = f"{slug}-{i}"
+              anchors.add(anchor)
+
+          for target in re.findall(r"\]\(([^)\s]*)\)", text):
+              url = urlsplit(target)
+              if url.scheme or url.netloc:
+                  continue
+              path = (root / unquote(url.path or "README.md")).resolve()
+              if not target or not path.is_relative_to(root) or not path.exists():
+                  raise SystemExit(f"Missing local link: {target}")
+              if path == root / "README.md" and url.fragment and unquote(url.fragment) not in anchors:
+                  raise SystemExit(f"Missing README heading: {target}")
