@@ -1,53 +1,21 @@
-# 🌟 My Profile
+# Nanchiku
 
-こんにちは、Nanchiku です。  
-データ分析やネットワーク、インフラ関連の技術を学びながら、Kaggle や実務を通してスキルアップしています。
+I'm an infrastructure engineer focused on AWS and networking. On the application side, I built [tmpchat](#tmpchat), a WebSocket chat app.
 
----
+I'm currently exploring cloud-native technologies, especially Kubernetes and Argo CD.
 
-## 🏅 Kaggle Badges
+[Qiita](https://qiita.com/Nanchiku) · [Credly](https://www.credly.com/users/kizuku-sunami) · [Kaggle](https://www.kaggle.com/kizukusunami)
 
-<!--BADGES-->
-<p align="center">
-  <img src="./kaggle-badges/Learner/plastic-black.svg" alt="Learner"/>
-</p>
-<!--BADGES-->
+## Selected projects
 
----
+### [aws-aidlc-daimonji](https://github.com/fengyinqiye-star/aws-aidlc-daimonji) · Hackathon team project
 
-## 📜 Certifications
+I built the AWS infrastructure and deployment pipeline for our team. I used Terraform to define the development environment and GitHub Actions to automate testing and deployment. I also wrote a guide so teammates could build and test the backend locally.
 
-私が取得している資格の一部です：
+[Infrastructure design #24](https://github.com/fengyinqiye-star/aws-aidlc-daimonji/pull/24) · [Terraform and CI/CD #25](https://github.com/fengyinqiye-star/aws-aidlc-daimonji/pull/25) · [Build and test guide #26](https://github.com/fengyinqiye-star/aws-aidlc-daimonji/pull/26)
 
-- ✅ **CCNA (Cisco Certified Network Associate)**
-- ✅ **AWS Certified Solutions Architect – Associate (AWS-SAA)**
-- ✅ **AWS Certified Solutions Architect – Professional (AWS-SAP)**
-- ✅ **Excel分析 Basic**
-- ✅ **OSS-DB Silver**
-- ✅ **応用情報技術者試験**
-- ✅ **情報処理安全確保支援士 (登録セキスペ)**
-- ✅ **ネットワークスペシャリスト**
+### tmpchat
 
----
+My goal was to let people open a temporary chat room without creating an account. To keep costs low when the rooms are empty, I switched from my original AWS design to Cloudflare Workers for the API and Durable Objects for managing connections in each room.
 
-## 💻 技術スタック
-
-- **言語**: Python, C++, JavaScript, TypeScript  
-- **データ分析**: Pandas, Matplotlib, Scikit-learn, Jupyter  
-- **インフラ**: Docker, Kubernetes, Nginx, Cisco IOS-XR  
-- **ツール**: VS Code, GitHub Actions, Power Query, Kibana  
-
----
-
-## 📈 活動ログ
-
-- Kaggle コンペティション参加
-- 技術記事執筆 (Qiita)
-
----
-
-## 🔗 Links
-
-- [Kaggle Profile](https://www.kaggle.com/kizukusunami)  
-- [Qiita](https://qiita.com/Nanchiku)  
----
+[Why I chose Cloudflare over AWS for tmpchat (in Japanese)](https://qiita.com/Nanchiku/items/12b8b98fed8e8abaa64e)
